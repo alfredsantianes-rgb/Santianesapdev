@@ -1,0 +1,531 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#079FE8">
+
+    <title>PixelPond | Online Fish Shop</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- =========================
+     PIXELPOND HEADER
+========================= -->
+
+<header class="main-header">
+
+    <div class="logo">
+        <span class="logo-pixel">Pixel</span><span class="logo-pond">Pond</span>
+        <span class="logo-fish">🐠</span>
+    </div>
+
+    <nav class="top-navigation">
+
+        <button class="top-btn home-btn" onclick="showPage('home', this)">
+            <span>🏠</span> Home
+        </button>
+
+        <button class="top-btn fish-btn" onclick="showPage('fish-shop', this)">
+            <span>🐠</span> Fish Shop
+        </button>
+
+        <button class="top-btn materials-btn" onclick="showPage('materials', this)">
+            <span>📦</span> Fish Materials
+        </button>
+
+        <button class="top-btn about-btn" onclick="showPage('about', this)">
+            <span>ℹ️</span> About
+        </button>
+
+        <button class="top-btn cart-btn" onclick="showCart()">
+            <span>🛒</span> Cart (
+            <span id="cart-count">0</span>)
+        </button>
+
+        <button class="top-btn profile-btn" onclick="showPage('profile', this)">
+            <span>👤</span> Profile
+        </button>
+
+        <button class="top-btn contact-btn" onclick="showPage('contact', this)">
+            <span>📞</span> Contact
+        </button>
+
+    </nav>
+
+</header>
+
+
+<!-- =========================
+     MAIN CONTENT
+========================= -->
+
+<main>
+
+    <!-- HOME PAGE -->
+
+    <section id="home" class="page active">
+
+        <div class="home-container">
+
+            <div class="section-heading">
+
+                <span class="section-label">OUR FISH COLLECTION</span>
+
+                <h1>Beautiful Aquarium Fish</h1>
+
+                <p>
+                    Discover different fish for your aquarium and pond.
+                </p>
+
+            </div>
+
+            <div class="search-container home-search">
+
+                <input
+                    type="search"
+                    id="home-search"
+                    placeholder="🔍 Search for fish..."
+                    aria-label="Search for fish"
+                    onfocus="showPage('fish-shop', this)"
+                    oninput="searchProducts('home-search', 'fish-grid')">
+
+            </div>
+
+            <!-- FISH BANNER -->
+
+            <div class="fish-banner">
+
+                <img
+                    src="images/underwater-bg.png"
+                    alt="Beautiful underwater fish background">
+
+            </div>
+
+            <!-- WELCOME CARD -->
+
+            <div class="welcome-card">
+
+                <h2>Welcome to PixelPond! 🐠</h2>
+
+                <p>
+                    Explore our beautiful collection of aquarium fish
+                    and discover quality fish-keeping materials.
+                    Everything you need for your aquatic pets is here.
+                </p>
+
+                <button class="primary-btn"
+                    onclick="showPage('fish-shop', this)">
+                    Explore Fish Collection →
+                </button>
+
+            </div>
+
+            <!-- FEATURES -->
+
+            <div class="features">
+
+                <h2>Why Choose PixelPond?</h2>
+
+                <p>Your destination for aquarium fish and supplies.</p>
+
+                <div class="feature-grid">
+
+                    <div class="feature-card">
+                        <div class="emoji">🐠</div>
+                        <h3>Beautiful Fish</h3>
+                        <p>Explore different types of colorful aquarium fish.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="emoji">🫧</div>
+                        <h3>Quality Materials</h3>
+                        <p>Find useful aquarium equipment and accessories.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="emoji">🛒</div>
+                        <h3>Easy Shopping</h3>
+                        <p>Browse products and add your favorites to your cart.</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         FISH SHOP
+    ========================= -->
+
+    <section id="fish-shop" class="page">
+
+        <div class="shop-container">
+
+            <div class="section-heading">
+
+                <span class="section-label">OUR FISH COLLECTION</span>
+
+                <h1>Beautiful Aquarium Fish</h1>
+
+                <p>Discover different fish for your aquarium and pond.</p>
+
+            </div>
+
+            <div class="search-container">
+
+                <input
+                    type="search"
+                    id="fish-search"
+                    placeholder="🔍 Search for fish..."
+                    aria-label="Search fish"
+                    oninput="searchProducts('fish-search', 'fish-grid')">
+
+            </div>
+
+            <div class="product-grid" id="fish-grid"></div>
+
+            <p id="fish-empty" class="no-results">
+                No fish found.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         FISH MATERIALS
+    ========================= -->
+
+    <section id="materials" class="page">
+
+        <div class="shop-container">
+
+            <div class="section-heading">
+
+                <span class="section-label">AQUARIUM ESSENTIALS</span>
+
+                <h1>Fish-Keeping Materials</h1>
+
+                <p>Find equipment and supplies for your aquarium.</p>
+
+            </div>
+
+            <div class="search-container">
+
+                <input
+                    type="search"
+                    id="materials-search"
+                    placeholder="🔍 Search materials..."
+                    aria-label="Search materials"
+                    oninput="searchProducts('materials-search', 'materials-grid')">
+
+            </div>
+
+            <div class="product-grid" id="materials-grid"></div>
+
+            <p id="material-empty" class="no-results">
+                No materials found.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         ABOUT PAGE
+    ========================= -->
+
+    <section id="about" class="page">
+
+        <div class="info-container">
+
+            <div class="info-card">
+
+                <div class="emoji">🐠</div>
+
+                <h1>About PixelPond</h1>
+
+                <p>
+                    PixelPond is an online fish shop designed to provide
+                    customers with an easy and convenient way to explore
+                    aquarium fish and fish-keeping materials.
+                </p>
+
+                <p>
+                    Our website features different fish species,
+                    aquarium supplies, product descriptions, and prices
+                    to help customers discover products for their aquariums.
+                </p>
+
+                <p>
+                    PixelPond aims to create a simple, organized,
+                    and user-friendly online shopping experience.
+                </p>
+
+            </div>
+
+            <div class="info-card">
+
+                <h2>Our Mission</h2>
+
+                <p>
+                    To make browsing aquarium fish and fish-keeping
+                    materials simple, accessible, and convenient.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         CONTACT PAGE
+    ========================= -->
+
+    <section id="contact" class="page">
+
+        <div class="info-container">
+
+            <div class="info-card">
+
+                <h1>Contact PixelPond</h1>
+
+                <p>
+                    Have questions about our fish or aquarium materials?
+                </p>
+
+                <div class="contact-details">
+
+                    <div class="contact-item">
+                        <h3>📧 Email</h3>
+                        <p>pixelpond@example.com</p>
+                    </div>
+
+                    <div class="contact-item">
+                        <h3>📱 Phone</h3>
+                        <p>09XX-XXX-XXXX</p>
+                    </div>
+
+                    <div class="contact-item">
+                        <h3>📍 Location</h3>
+                        <p>Philippines</p>
+                    </div>
+
+                    <div class="contact-item">
+                        <h3>🕒 Business Hours</h3>
+                        <p>Monday - Saturday</p>
+                        <p>8:00 AM - 5:00 PM</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         PROFILE PAGE
+    ========================= -->
+
+    <section id="profile" class="page">
+
+        <div class="profile-container">
+
+            <div class="profile-card">
+
+                <!-- PROFILE PHOTO -->
+
+                <div class="profile-photo-section">
+
+                    <img
+                        id="profilePreview"
+                        src="images/default-profile.png"
+                        alt="Profile Photo"
+                        class="profile-avatar">
+
+                    <label for="profilePhoto" class="upload-photo-btn">
+                        📷 Add Profile Photo
+                    </label>
+
+                    <input
+                        type="file"
+                        id="profilePhoto"
+                        accept="image/*"
+                        onchange="previewProfilePhoto(event)"
+                        hidden>
+
+                </div>
+
+                <h1>My Profile</h1>
+
+                <p>Manage your customer information.</p>
+
+                <form class="profile-form" onsubmit="saveProfile(event)">
+
+                    <label for="profile-name">
+                        Full Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="profile-name"
+                        placeholder="Enter your full name"
+                        required>
+
+                    <label for="profile-email">
+                        Email Address
+                    </label>
+
+                    <input
+                        type="email"
+                        id="profile-email"
+                        placeholder="Enter your email"
+                        required>
+
+                    <label for="profile-phone">
+                        Contact Number
+                    </label>
+
+                    <input
+                        type="tel"
+                        id="profile-phone"
+                        placeholder="Enter your contact number">
+
+                    <label for="profile-address">
+                        Address
+                    </label>
+
+                    <input
+                        type="text"
+                        id="profile-address"
+                        placeholder="Enter your address">
+
+                    <button type="submit" class="save-profile-btn">
+                        💾 Save Profile
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- =========================
+     SHOPPING CART MODAL
+========================= -->
+
+<div class="cart-modal" id="cart-modal">
+
+    <div class="cart-content">
+
+        <button class="close"
+            onclick="closeCart()"
+            aria-label="Close cart">
+            ✕
+        </button>
+
+        <h2>🛒 Your Shopping Cart</h2>
+
+        <div id="cart-items"></div>
+
+        <h3 id="total">Total: ₱0.00</h3>
+
+        <button class="checkout-btn" onclick="checkout()">
+            Checkout
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+
+    <p><strong>🐠 PixelPond</strong></p>
+
+    <p>Your online destination for aquarium fish and supplies.</p>
+
+    <p>
+        <button onclick="showPage('contact', this)">
+            Contact Us
+        </button>
+    </p>
+
+    <p>© 2026 PixelPond. All rights reserved.</p>
+
+</footer>
+
+
+<!-- =========================
+     MOBILE BOTTOM NAVIGATION
+========================= -->
+
+<nav class="bottom-navigation">
+
+    <button class="bottom-nav-item active"
+        onclick="showPage('home', this)">
+        <span class="nav-icon">🏠</span>
+        <span>Home</span>
+    </button>
+
+    <button class="bottom-nav-item"
+        onclick="showPage('fish-shop', this)">
+        <span class="nav-icon">🐠</span>
+        <span>Fish Shop</span>
+    </button>
+
+    <button class="bottom-nav-item" onclick="showCart()">
+        <span class="nav-icon">🛒</span>
+        <span>Cart</span>
+        <span id="bottom-cart-count">0</span>
+    </button>
+
+    <button class="bottom-nav-item"
+        onclick="showPage('materials', this)">
+        <span class="nav-icon">🧰</span>
+        <span>Materials</span>
+    </button>
+
+    <button class="bottom-nav-item"
+        onclick="showPage('profile', this)">
+        <span class="nav-icon">👤</span>
+        <span>Profile</span>
+    </button>
+
+</nav>
+
+
+<!-- =========================
+     JAVASCRIPT
+========================= -->
+
+<script src="script.js"></script>
+
+</body>
+</html>
